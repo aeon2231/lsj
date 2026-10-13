@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>블로그 제작팀</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">📝</span> 블로그 제작팀 <small>외주 대시보드</small></div>
+    <div class="chips" id="chips"></div>
+    <button class="btn primary" id="new-order-btn">+ 새 외주 맡기기</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>외주 내역</h2>
+      <ul class="job-list" id="job-list"><li class="empty">아직 맡긴 외주가 없습니다.</li></ul>
+    </aside>
+
+    <main id="main">
+      <!-- 외주 의뢰서 -->
+      <section id="order-view" class="panel order-panel">
+        <h1>외주 의뢰서</h1>
+        <p class="muted">팀장에게 블로그 글 제작을 맡기세요. 팀장이 기획 → 자료조사 → 집필 → 검토 → 노션 저장까지 팀을 지휘합니다.</p>
+        <form id="order-form">
+          <label class="field full">
+            <span>주제 <b>*</b></span>
+            <input name="topic" required maxlength="300" placeholder="예: 2026년 직장인을 위한 AI 업무 자동화 입문" />
+          </label>
+          <label class="field">
+            <span>대상 독자</span>
+            <input name="audience" placeholder="예: AI를 처음 써보는 20~30대 직장인" />
+          </label>
+          <label class="field">
+            <span>톤 · 문체</span>
+            <input name="tone" placeholder="예: 친근한 존댓말, 전문적이지만 쉽게" />
+          </label>
+          <label class="field">
+            <span>분량</span>
+            <input name="length" placeholder="예: 3,000자 내외" />
+          </label>
+          <label class="field">
+            <span>키워드 (쉼표로 구분)</span>
+            <input name="keywords" placeholder="예: AI 자동화, 업무 효율, ChatGPT" />
+          </label>
+          <label class="field">
+            <span>언어</span>
+            <select name="language"><option>한국어</option><option>English</option><option>日本語</option></select>
+          </label>
+          <label class="field">
+            <span>최대 수정 횟수</span>
+            <select name="max_revisions"><option value="0">0회 (초고 바로 납품)</option><option value="1" selected>1회</option><option value="2">2회</option><option value="3">3회</option></select>
+          </label>
+          <label class="field full">
+            <span>추가 요청사항</span>
+            <textarea name="notes" rows="4" placeholder="꼭 들어가야 할 내용, 피해야 할 표현, 참고 링크 등"></textarea>
+          </label>
+          <label class="check full">
+            <input type="checkbox" name="demo" id="demo-check" />
+            <span><b>데모 모드</b> — Claude API를 호출하지 않고 팀의 작업 흐름을 시뮬레이션합니다 (비용 없음, 결과물은 예시).</span>
+          </label>
+          <div class="form-actions full">
+            <button type="submit" class="btn primary big">외주 맡기기 →</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 작업 현황 -->
+      <section id="job-view" hidden>
+        <div class="job-head">
+          <div>
+            <div class="job-id" id="job-id"></div>
+            <h1 id="job-topic"></h1>
+          </div>
+          <div class="job-actions">
+            <span class="badge" id="job-badge"></span>
+            <button class="btn danger" id="cancel-btn" hidden>작업 중단</button>
+            <button class="btn ghost" id="delete-btn" hidden>삭제</button>
+          </div>
+        </div>
+
+        <ol class="stepper" id="stepper"></ol>
+
+        <div class="team" id="team">
+          <div class="team-lead-row" id="lead-slot"></div>
+          <svg class="org-lines" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M150 0 V20 M50 20 H250 M50 20 V40 M150 20 V40 M250 20 V40" />
+          </svg>
+          <div class="team-members" id="member-slot"></div>
+        </div>
+
+        <div class="work">
+          <div class="panel feed-panel">
+            <div class="panel-title">팀 메신저 <span class="muted" id="feed-count"></span></div>
+            <div class="feed" id="feed"></div>
+          </div>
+          <div class="panel docs-panel">
+            <div class="tabs" id="tabs" role="tablist">
+              <button data-tab="brief">기획서</button>
+              <button data-tab="research">조사 자료</button>
+              <button data-tab="draft">원고</button>
+              <button data-tab="review">검토</button>
+              <button data-tab="final">납품</button>
+            </div>
+            <div class="doc" id="doc"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
